@@ -1,73 +1,52 @@
-# Welcome to your Lovable project
+# EchoDrypt
 
-## Project info
+A simple, secure steganography tool that lets you hide and reveal secret messages within images — all processing happens locally in your browser.
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+## What is Steganography?
 
-## How can I edit this code?
+Steganography is the practice of concealing secret information within ordinary, non-secret data. Unlike encryption, which makes data unreadable, steganography hides the very existence of the secret message.
 
-There are several ways of editing your application.
+The word comes from Greek: *steganos* (στεγανός) meaning "covered" and *graphein* (γράφειν) meaning "to write" — literally "covered writing."
 
-**Use Lovable**
+### How It Works
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
+Digital images are made up of pixels, each containing color values (Red, Green, Blue). By making tiny, imperceptible changes to these values, we can encode hidden data. The human eye cannot detect these subtle modifications, making the image appear completely normal.
 
-Changes made via Lovable will be committed automatically to this repo.
+## Supported Methods
 
-**Use your preferred IDE**
+| Method | Description | Capacity |
+|--------|-------------|----------|
+| **LSB** | Modifies the least significant bit of red channel pixels | Standard |
+| **LSB RGB** | Uses all three color channels (R, G, B) for encoding | 3x capacity |
+| **Alpha Channel** | Hides data in the transparency layer (PNG only) | Standard |
+| **Bit Pattern** | Distributes data across RGB channels using alternating patterns | Better concealment |
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+## Features
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+- **Encrypt**: Upload an image, enter your secret message, choose a method, and download the encoded image
+- **Decrypt**: Upload an encoded image to automatically try all decryption methods and reveal hidden messages
+- **100% Client-Side**: No data leaves your browser — complete privacy guaranteed
+- **Multiple Techniques**: Choose from 4 different steganography methods
 
-Follow these steps:
+## Usage
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+1. **To Hide a Message**:
+   - Go to the "Encrypt" tab
+   - Upload a carrier image (PNG recommended)
+   - Enter your secret message
+   - Select an encoding method
+   - Click "Encrypt & Download"
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+2. **To Reveal a Message**:
+   - Go to the "Decrypt" tab
+   - Upload the encoded image
+   - Click "Decrypt Image"
+   - View results from all decryption methods
 
-# Step 3: Install the necessary dependencies.
-npm i
+## Privacy & Security
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
-```
+All image processing happens entirely in your browser using the HTML5 Canvas API. No images or messages are ever uploaded to any server.
 
-**Edit a file directly in GitHub**
+## License
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
-
-**Use GitHub Codespaces**
-
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
-
-## What technologies are used for this project?
-
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+MIT License
