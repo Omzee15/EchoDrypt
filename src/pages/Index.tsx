@@ -25,7 +25,7 @@ const Index = () => {
               </div>
             </div>
             <a
-              href="https://github.com"
+              href="https://github.com/Omzee15/EchoDrypt"
               target="_blank"
               rel="noopener noreferrer"
               className="p-2 rounded-md hover:bg-secondary transition-colors"
